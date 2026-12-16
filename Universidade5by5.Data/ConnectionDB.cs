@@ -7,9 +7,9 @@ namespace Universidade5by5.Data
     public static class ConnectionDB
     {
         private static string _connectionString =
-            "Data Source=179.108.107.183;" +
+            "Data Source=SEUIP;" +
             "User ID=interacao;" +
-            "Password=;" +
+            "Password=SUNHASENHA;" +
             "TrustServerCertificate=True;" +
             "Database=RafaelCruz";
 
