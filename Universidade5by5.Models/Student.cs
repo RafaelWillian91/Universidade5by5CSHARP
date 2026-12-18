@@ -14,5 +14,14 @@
             Name = name;
             CPF = cpf;
         }
+
+
+        public override string ToString()
+        {
+            return $"RA: {RA} | Nome: {Name} | CPF: {CPF}";
+        }
+
     }
+
+
 }

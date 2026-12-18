@@ -3,8 +3,16 @@
     public class Phone
     {
 
-        public int Number { get; set; } 
+        public string Number { get; set; }
         public string Type { get; set; }
 
+        public Phone(string number, string type)
+        {
+            Number = number;
+            Type = type;
+        }
+
     }
+
+    
 }
