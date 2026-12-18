@@ -406,15 +406,17 @@ else
 }
 **/
 
-
+//----------------------------Atribuicao de matricula e disciplina------------------
+/**
 var repository = new EnrollmentSubjectRepositoryProcedure();
 
-//O id da matricula é a chave estrangeira que é a chave primaria de aluno
+//O id da matricula possue uma chave estrangeira que é primaria de aluno 
 Console.Write("Informe o ID da matricula: ");
 int enrollmentId = int.Parse(Console.ReadLine()!);
 
+//a sigla da disciplina vira chave estrangeira em uma terceira tabela junto com a primaria de matricula
 Console.Write("Informe a sigla da disciplina: ");
-string subjectCode = Console.ReadLine()!;
+string subjectCode = Console.ReadLine()!.ToUpper();
 
 EnrollmentSubject enrollmentSubject = new EnrollmentSubject(
     enrollmentId, subjectCode
@@ -427,4 +429,145 @@ if (repository.InsertEnrollmentSubject(enrollmentSubject))
 else
 {
     Console.WriteLine("Erro ao vincular disciplina!");
+}
+**/
+//------------------------------Retorno de Disciplina-Matricula por ID---------------------
+/**
+var repository = new EnrollmentSubjectRepositoryProcedure();
+
+Console.Write("Informe o ID da disciplina-matrícula: ");
+int id = int.Parse(Console.ReadLine()!);
+
+EnrollmentSubject? enrollmentSubject = repository.FindEnrollmentSubject(id);
+
+if (enrollmentSubject != null)
+{
+    Console.WriteLine($"ID: {enrollmentSubject.Id}");
+    Console.WriteLine($"Matrícula: {enrollmentSubject.EnrollmentId}");
+    Console.WriteLine($"Disciplina: {enrollmentSubject.SubjectCode}");
+    Console.WriteLine($"Faltas: {enrollmentSubject.Absences}");
+    Console.WriteLine($"Nota 1: {enrollmentSubject.Grade1}");
+    Console.WriteLine($"Nota 2: {enrollmentSubject.Grade2}");
+    Console.WriteLine($"Substitutiva: {enrollmentSubject.SubstituteGrade}");
+    Console.WriteLine($"Média final: {enrollmentSubject.FinalGrade}");
+}
+else
+{
+    Console.WriteLine("Registro não encontrado!");
+}
+**/
+//-----------------------------TODAS AS DISCIPLINAS-Matriculas--------------------------------
+/**
+var repository = new EnrollmentSubjectRepositoryProcedure();
+
+Console.Write("Informe o ID da matrícula: ");
+int id = int.Parse(Console.ReadLine()!);
+
+List<EnrollmentSubject> subjects = repository.FindByEnrollmentId(id);
+
+if (subjects.Count > 0)
+{
+    foreach (EnrollmentSubject subject in subjects)
+    {
+        Console.WriteLine($"ID: {subject.Id}");
+        Console.WriteLine($"Disciplina: {subject.SubjectCode}");
+        Console.WriteLine($"Faltas: {subject.Absences}");
+        Console.WriteLine($"Nota 1: {subject.Grade1}");
+        Console.WriteLine($"Nota 2: {subject.Grade2}");
+        Console.WriteLine($"Substitutiva: {subject.SubstituteGrade}");
+        Console.WriteLine($"Média final: {subject.FinalGrade}");
+        Console.WriteLine("------------------------");
+    }
+}
+else
+{
+    Console.WriteLine("Nenhuma disciplina encontrada.");
+}
+**/
+//-----------------------------Pesquisa por Disciplina-Matricula--------------------------------
+/**
+var repository = new EnrollmentSubjectRepositoryProcedure();
+
+Console.Write("Informe o ID da disciplina-matrícula: ");
+int id = int.Parse(Console.ReadLine()!);
+
+EnrollmentSubject? subject = repository.FindEnrollmentSubject(id);
+
+if (subject != null)
+{
+    Console.WriteLine($"Disciplina: {subject.SubjectCode}");
+    Console.WriteLine($"Matrícula: {subject.EnrollmentId}");
+
+    Console.Write("Informe a quantidade de faltas: ");
+    subject.Absences = int.Parse(Console.ReadLine()!);
+
+    Console.Write("Informe a nota 1: ");
+    subject.Grade1 = decimal.Parse(Console.ReadLine()!);
+
+    Console.Write("Informe a nota 2: ");
+    subject.Grade2 = decimal.Parse(Console.ReadLine()!);
+
+    Console.Write("Informe a nota substitutiva (ou Enter): ");
+    string? sub = Console.ReadLine();
+
+    if (string.IsNullOrWhiteSpace(sub))
+    {
+        subject.SubstituteGrade = null;
+    }
+    else
+    {
+        subject.SubstituteGrade = decimal.Parse(sub);
+    }
+
+    if (repository.UpdateEnrollmentSubject(subject))
+    {
+        Console.WriteLine("Notas e faltas atualizadas com sucesso!");
+    }
+    else
+    {
+        Console.WriteLine("Erro ao atualizar registro!");
+    }
+}
+else
+{
+    Console.WriteLine("Registro não encontrado!");
+}
+**/
+ 
+//----------------------------Desassociar uma Matricula-Disciplina--------------------------------
+
+var repository = new EnrollmentSubjectRepositoryProcedure();
+
+Console.Write("Informe o ID da disciplina-matrícula: ");
+int id = int.Parse(Console.ReadLine()!);
+
+EnrollmentSubject? subject = repository.FindEnrollmentSubject(id);
+
+if (subject != null)
+{
+    Console.WriteLine($"Disciplina: {subject.SubjectCode}");
+    Console.WriteLine($"Matrícula: {subject.EnrollmentId}");
+
+    Console.Write("Deseja excluir o vínculo? (S/N): ");
+    string confirmation = Console.ReadLine()!;
+
+    if (confirmation.ToUpper() == "S")
+    {
+        if (repository.DeleteEnrollmentSubject(id))
+        {
+            Console.WriteLine("Vínculo excluído com sucesso!");
+        }
+        else
+        {
+            Console.WriteLine("Erro ao excluir vínculo!");
+        }
+    }
+    else
+    {
+        Console.WriteLine("Exclusão cancelada!");
+    }
+}
+else
+{
+    Console.WriteLine("Registro não encontrado!");
 }

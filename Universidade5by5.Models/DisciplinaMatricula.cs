@@ -12,10 +12,10 @@
 
         //Atributos proprios do relacionament
         public int Absences { get; set; }
-        public decimal Grade1 { get; set; }
-        public decimal Grade2 { get; set; }
-        public decimal SubstituteGrade { get; set; }
-        public decimal FinalGrade { get; set; }
+        public decimal? Grade1 { get; set; }
+        public decimal? Grade2 { get; set; }
+        public decimal? SubstituteGrade { get; set; }
+        public decimal? FinalGrade { get; set; }
 
 
         public EnrollmentSubject(int enrollmentId, string subjectCode)
